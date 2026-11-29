@@ -53,13 +53,15 @@ process.stdin.on('end',()=>{
     const settings = { serverTranslation: true, codexCliEnabled: true, codexCliModel: 'gpt-test', codexCliReasoning: 'high',
         translationEngine: 'ai', profileId: '', serverRetryLimit: 0, autoProfileFallback: false, dialogueEndingRepetitionReduction: false };
     const context = { getRequestHeaders: () => ({ 'Content-Type': 'application/json' }), chatId: 'fixture', name1: 'User', name2: 'Character' };
-    const client = createServerClient({ variant: 'verba-deep', version: versions['verba-deep'].version, getSettings: () => settings, getContext: () => context, isActive: () => true,
-        getSnapshot: () => ({ settings: { ...settings }, nameLocks: [], character: {}, context: {} }), getGenerationOptions: () => ({ options: {} }) });
-    await t.test('real browser-to-router jobs return parsed CLI translations without a profile', async () => {
-        await client.check();
-        assert.equal(await client.run('input', '입력_테스트', { stage: 'input-translation' }), 'Hello.');
-        const result = await client.output('Hello.', { stage: 'output-retranslation' }, () => assert.fail('unexpected browser fallback'));
-        assert.equal(result.translation, '안녕하세요.');
+    await t.test('both browser variants return parsed CLI translations through the same router', async () => {
+        for (const variant of ['verba', 'verba-deep']) {
+            const client = createServerClient({ variant, version: versions[variant].version, getSettings: () => settings, getContext: () => context, isActive: () => true,
+                getSnapshot: () => ({ settings: { ...settings }, nameLocks: [], character: {}, context: {} }), getGenerationOptions: () => ({ options: {} }) });
+            await client.check();
+            assert.equal(await client.run('input', '입력_테스트', { stage: 'input-translation' }), 'Hello.');
+            const result = await client.output('Hello.', { stage: 'output-retranslation' }, () => assert.fail('unexpected browser fallback'));
+            assert.equal(result.translation, '안녕하세요.');
+        }
     });
     await t.test('actual plugin receives Relay state and frees all orphan reservations', async () => {
         let observations = 0;

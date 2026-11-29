@@ -83,7 +83,7 @@ import {
 } from './core.js';
 
 const EXTENSION_KEY = 'verba-deep';
-const EXTENSION_VERSION = '0.6.118-cli.2';
+const EXTENSION_VERSION = '0.6.118-cli.3';
 // Keep this in sync with the shared server manifest for the verba-deep engine.
 const SERVER_ENGINE_VERSION = '0.6.118-cli.2';
 const DEVELOPER_ACCESS_CODE = '130918';

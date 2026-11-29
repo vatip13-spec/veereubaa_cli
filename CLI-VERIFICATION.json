@@ -1,44 +1,17 @@
 {
-  "version": "0.6.118-cli.2",
-  "server_version": "0.1.82-cli.2",
-  "date": "2026-11-29",
-  "base_commit": "7d2d32823fa97157778162294adf68275ebdbc77",
-  "transport_fix_source": "foreverharibo-boop/verba@54cd57d0013c4d37af4d59bf5a428a0782039eab",
-  "reproduced_before": {
-    "cases": 4,
-    "failed": 4
-  },
-  "same_cases_after": {
-    "cases": 4,
-    "passed": 4
-  },
+  "version": "0.6.118-cli.3",
+  "server_version": "0.1.82-cli.3",
   "focused_tests": {
-    "tests": 47,
-    "passed": 47,
+    "tests": 51,
+    "passed": 51,
     "failed": 0
   },
-  "baseline_full_suite": {
-    "tests": 1037,
-    "pass": 997,
-    "fail": 40,
-    "cancelled": 0,
-    "skipped": 0
-  },
-  "release_full_suite": {
-    "tests": 1067,
-    "pass": 1027,
-    "fail": 40,
-    "cancelled": 0,
-    "skipped": 0
-  },
-  "identical_existing_failure_names": true,
-  "new_failure_names": [],
-  "deep_core_and_engine_byte_unchanged": true,
-  "shared_engine_versions": {
-    "verba": "0.6.148-cli.2",
-    "verba-deep": "0.6.118-cli.2"
-  },
+  "server_directory_identical_to_peer": true,
+  "shared_server_files": 60,
+  "installer_identical_to_peer": true,
+  "core_and_engine_unchanged": true,
+  "full_suite_rerun_for_this_metadata_bundle": false,
   "live_authenticated_model_tested": false,
-  "transport_test": "production client, router, engines and installer; mock CLI process",
-  "relay_recovery_requires_status_interface": "verba.relay-status.v1"
+  "shared_server_release": "2026-11-29-cli.3",
+  "extensions_distributed_independently": true
 }
