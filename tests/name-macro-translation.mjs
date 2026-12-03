@@ -1,3 +1,4 @@
+import { outputBinding } from '../bilingual-diagnostics.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { resolveTranslationNameMacros, resolveOutputSpeakerIdentity, segmentSource, assembleTranslation, ensureBilingualDialogueFormat } from '../core.js';
@@ -57,11 +58,12 @@ const index = fs.readFileSync(new URL('../index.js', import.meta.url), 'utf8');
 const body = index.slice(index.indexOf('async function translateOutputText('), index.indexOf('function inputIdentitySpellingContext('));
 let minimal = true;
 const env = {
+    outputBinding,
     verbaServer: { hasPendingGeneration: () => false },
-    settings: {}, normalizedCharacterNameLocks: () => [], segmentSource,
+    settings: {}, effectiveNameLocks: () => [], segmentSource,
     minimalOutputEnabled: () => minimal,
     translateMinimalOutput: async prepared => prepared,
-    requestSegments: () => {}, buildSourceMap: () => [], reviewFinalEnglish: () => {}, reviewFinalBilingual: () => {},
+    requestSegments: () => {}, buildSourceMap: () => [], reviewFinalOutput: () => {}, reviewFinalBilingual: () => {},
     planBilingualDialogueVerdicts: async () => {},
     planRepeatedRoleTermLocks: async prepared => {
         assert.equal(prepared.source, 'Dana waited. "Hi, Dana."');
@@ -80,7 +82,7 @@ let reviews = 0;
 const result = await translateMinimalOutput(segmented, { developerMode: true, developerMinimalPromptEnabled: true }, { speakerIdentity: identity }, {
     requestSegments: async (_prompt, segments) => new Map(segments.map(segment => [segment.id, segment.type === 'dialogue_candidate' ? '"Hi, Dana. (안녕, Dana.)"' : 'Dana는 기다렸다.'])),
     buildSourceMap: () => [],
-    reviewEnglish: async args => {
+    reviewOutput: async args => {
         reviews++;
         await reviewEnglishLeftovers({ ...args, identity: args.speakerIdentity, request: async (_prompt, targets) => new Map(targets.map(row => [row.id, row.text.replace('Dana', '다나')])) });
     },

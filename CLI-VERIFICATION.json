@@ -1,17 +1,102 @@
 {
-  "version": "0.6.118-cli.3",
-  "server_version": "0.1.82-cli.3",
+  "version": "0.6.122-cli.1",
+  "upstream_version": "0.6.122",
+  "upstream_commit": "8f722a34430654b51c09bab5a62575fdf6d69506",
+  "server_version": "0.1.83-cli.2",
+  "shared_server_release": "2026-12-03-cli.2",
   "focused_tests": {
-    "tests": 51,
-    "passed": 51,
-    "failed": 0
+    "tests": 107,
+    "pass": 107,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
   },
+  "peer_focused_tests": {
+    "tests": 107,
+    "pass": 107,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "full_suite": {
+    "tests": 1122,
+    "pass": 1081,
+    "fail": 41,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "upstream_frontend_suite": {
+    "tests": 467,
+    "pass": 434,
+    "fail": 33,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "native_comparison_suite": {
+    "tests": 1094,
+    "pass": 1048,
+    "fail": 46,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "native_comparison_method": "Unmodified latest upstream frontend and rebuilt native Deep engine with the same shared server test set, excluding CLI-specific tests. The baseline has three installer-fixture failures in addition to the upstream failures; production installer tests pass in both actual extension trees.",
+  "new_failing_test_names": [],
+  "preexisting_failure_names": [
+    "UI switches reference immediately on chat change and captures it in request identity",
+    "deep/mad: diagnostics explain effective scope and path, with no output/request changes",
+    "deep: MAD preserves enabled rules and bilingual output through two passes, review=false",
+    "deep: MAD preserves enabled rules and bilingual output through two passes, review=true",
+    "disabled and unrelated prompt slots never grant permission",
+    "disabled slot and exclusive Korean modes still block dialogue",
+    "display trace is dormant when disabled, bounded, and supports replacements and explicit source view",
+    "long engine keeps ordinary MAD Korean-only enforcement",
+    "no request, heading-only, inactive slots, exclusive modes and free translation never call AI",
+    "reference participates in client reuse identity instead of silently reusing old facts",
+    "tests/automatic-output.mjs",
+    "tests/bilingual-intent.mjs",
+    "tests/bilingual-protected-source.mjs",
+    "tests/compressed-prompts.mjs",
+    "tests/diagnostics.mjs",
+    "tests/english-review.mjs",
+    "tests/extreme-compressed-prompts.mjs",
+    "tests/final-protected-token-check.mjs",
+    "tests/full-source-warning-once.mjs",
+    "tests/general-flavors.mjs",
+    "tests/mad-recomposition.mjs",
+    "tests/message-button-clone.mjs",
+    "tests/minimal-output.mjs",
+    "tests/namespace-isolation.mjs",
+    "tests/output-splitting.mjs",
+    "tests/output-timing.mjs",
+    "tests/post-translation-ai-repair-disabled.mjs",
+    "tests/response-recovery.mjs",
+    "tests/source-policy-update.mjs",
+    "tests/speaker-audit-routing.mjs",
+    "tests/subject-pronoun-omission.mjs",
+    "tests/tagged-content-toggle.mjs",
+    "tests/tagged-content-untranslated-repair.mjs",
+    "tests/taste-audit-wiring.mjs",
+    "tests/translation-layer-separation.mjs",
+    "tests/voice-intensity-flexibility.mjs",
+    "verba-deep: real engine -> jobs -> client -> timing report, second=true",
+    "verba/mad: diagnostics explain effective scope and path, with no output/request changes",
+    "verba: MAD preserves enabled rules and bilingual output through two passes, review=false",
+    "verba: MAD preserves enabled rules and bilingual output through two passes, review=true",
+    "verba: real engine -> jobs -> client -> timing report, second=true"
+  ],
+  "upstream_test_harness_repairs": [
+    "tests/name-lock-priority.mjs",
+    "tests/name-macro-translation.mjs"
+  ],
   "server_directory_identical_to_peer": true,
-  "shared_server_files": 60,
+  "shared_server_files": 64,
   "installer_identical_to_peer": true,
-  "core_and_engine_unchanged": true,
-  "full_suite_rerun_for_this_metadata_bundle": false,
+  "engine_versions": {
+    "verba": "0.6.152-cli.1",
+    "verba-deep": "0.6.122-cli.1"
+  },
+  "peer_verba_frontend_and_engine_unchanged": true,
   "live_authenticated_model_tested": false,
-  "shared_server_release": "2026-11-29-cli.3",
-  "extensions_distributed_independently": true
+  "extensions_distributed_independently": true,
+  "github_published": false
 }

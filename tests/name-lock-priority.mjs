@@ -1,3 +1,4 @@
+import { normalizePostReview } from '../post-review.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,7 +9,7 @@ import { normalizeBaseTranslationCustom } from '../base-editor.js';
 // No API calls, credentials, browser state, or settings writes.
 const index = fs.readFileSync(new URL('../index.js', import.meta.url), 'utf8');
 const definitions = index.slice(index.indexOf('const RELATION_TEMPERATURE_OPTIONS'), index.indexOf('const baseContext ='));
-const defaults = Function(definitions + '\nreturn DEFAULT_SETTINGS;')();
+const defaults = Function('normalizePostReview', definitions + '\nreturn DEFAULT_SETTINGS;')(normalizePostReview);
 const identity = core.resolveOutputSpeakerIdentity({ characterName: 'Hong-jin', userName: '혜담은.', characterGender: 'male' }, [{ source: 'Hong-jin', target: '홍진' }, { source: 'Dam-eun', target: '담은' }]);
 const segmented = { segments: [
     { id: 'seg_0000', type: 'narration', text: '' },
@@ -79,5 +80,5 @@ const token = protectedData.nameTokens[0].token;
 assert.equal(core.restoreProtected(token+'이 말했다. 담은의 말이다.', protectedData.nameTokens), '담은이 말했다. 담은의 말이다.');
 assert.equal(core.restoreProtected(core.restoreProtected(protectedData.protectedText, protectedData.nameTokens), protectedData.tokens), '담은 said. She waited. <b>Done.</b><style>.Dam-eun {color:red}</style>');
 const indexSource = fs.readFileSync(new URL('../index.js',import.meta.url),'utf8');
-check(indexSource.includes('}, normalizedCharacterNameLocks(character));'), 'runtime passes character locks into output identity');
+check(indexSource.includes('}, effectiveNameLocks(character))'), 'runtime passes character locks into output identity');
 console.log(`Name-lock routing: PASS (${checks} checks plus identity/restoration assertions; no live AI calls)`);
